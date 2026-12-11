@@ -15,13 +15,14 @@ function App() {
   const [showEmojiDialog, setShowEmojiDialog] = useState(false);
 
   useEffect(() => {
+    const wsUrl = import.meta.env.VITE_WS_URL || 'http://localhost:8080/ws';
+
     const client = new Client({
-      brokerURL: 'ws://localhost:5173/ws',
       connectHeaders: {},
       reconnectDelay: 5000,
       heartbeatIncoming: 4000,
       heartbeatOutgoing: 4000,
-      webSocketFactory: () => new SockJS('http://localhost:5173/ws'),
+      webSocketFactory: () => new SockJS(wsUrl),
       onWebSocketError: (error) => console.error('WebSocket error:', error),
     });
 
